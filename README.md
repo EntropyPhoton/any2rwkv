@@ -18,6 +18,12 @@ expansion (AGQA). It provides a separate GQA-only layerwise alignment entry and
 checkpoint schema. The existing positive-feature conversion and scaffold commands
 remain the default; their acceptance checks do not apply to the priming variant.
 
+The [seven-TMix GQA study (中文)](docs/seven_tmix_gqa.md) asks whether six
+neighboring recurrent mixers can take over part of a converted attention
+layer's history response. It includes the head decomposition, foldable PyTorch
+updates, matched-budget controls, and held-out results for single and overlapping
+windows. [Per-run measurements](docs/seven_tmix_measurements.json) are available.
+
 During layerwise distillation the frozen source GQA block is a teacher only. An
 external gate mixes teacher and pure RWKV outputs through the fixed schedule
 `0.9 → 0.75 → 0.5 → 0.25 → 0.1 → 0.0`; the loss always includes a four-times
